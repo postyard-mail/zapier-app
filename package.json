@@ -1,0 +1,34 @@
+{
+  "name": "postyard-zapier-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postyard is email hosting on your own domains, for people and AI agents.",
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/zapier-app/issues",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": "./dist/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/zapier-app.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "_zapier-build": "npm run build",
+    "check:placeholder": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md",
+    "zapier:push": "npm run check:placeholder && npx --yes -p zapier-platform-cli@19.3.0 zapier-platform push"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}
